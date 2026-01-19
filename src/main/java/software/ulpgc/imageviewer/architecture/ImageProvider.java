@@ -20,9 +20,19 @@ public class ImageProvider {
     }
 
     private Image load(int index, Function<String, byte[]> loader) {
-        return new Image() {
+        return new PositionedImage() {
             private final int size = images.size();
             private byte[] bitmap;
+
+            @Override
+            public int index() {
+                return index;
+            }
+
+            @Override
+            public int size() {
+                return size;
+            }
 
             @Override
             public String id() {
